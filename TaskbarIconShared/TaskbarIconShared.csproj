@@ -1,21 +1,21 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net481;net8.0-windows7.0;net10.0-windows7.0</TargetFrameworks>
+        <TargetFrameworks>net481;net10.0-windows7.0</TargetFrameworks>
         <LangVersion>14</LangVersion>
         <Nullable>enable</Nullable>
         <Platforms>x64</Platforms>
         <UseWPF>true</UseWPF>
 
         <RootNamespace>TaskbarIconHost</RootNamespace>
-        <Version>3.1.0</Version>
+        <Version>4.0.0</Version>
         <Authors>David Le Bansais</Authors>
         <Company />
         <Product />
         <Description>TaskbarIconShared</Description>
         <Copyright>Copyright © 2026 David Le Bansais</Copyright>
-        <AssemblyVersion>3.1.0.371</AssemblyVersion>
-        <FileVersion>3.1.0.371</FileVersion>
+        <AssemblyVersion>4.0.0.372</AssemblyVersion>
+        <FileVersion>4.0.0.372</FileVersion>
         <RepositoryUrl>https://github.com/dlebansais/TaskbarIconHost</RepositoryUrl>
         <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
 

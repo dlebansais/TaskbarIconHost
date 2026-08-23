@@ -1,21 +1,21 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net481;net8.0-windows7.0;net10.0-windows7.0</TargetFrameworks>
+        <TargetFrameworks>net481;net10.0-windows7.0</TargetFrameworks>
         <LangVersion>14</LangVersion>
         <Nullable>enable</Nullable>
         <Platforms>x64</Platforms>
         <UseWPF>true</UseWPF>
 
         <RootNamespace>TaskbarIconHost</RootNamespace>
-        <Version>3.1.0</Version>
+        <Version>4.0.0</Version>
         <Authors>David Le Bansais</Authors>
         <Company />
         <Product />
         <Description>Test-TaskbarIconHost</Description>
         <Copyright>Copyright © 2026 David Le Bansais</Copyright>
-        <AssemblyVersion>3.1.0.371</AssemblyVersion>
-        <FileVersion>3.1.0.371</FileVersion>
+        <AssemblyVersion>4.0.0.372</AssemblyVersion>
+        <FileVersion>4.0.0.372</FileVersion>
         <RepositoryUrl>https://github.com/dlebansais/TaskbarIconHost</RepositoryUrl>
         <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
 
@@ -72,7 +72,7 @@
         <Reference Include="WindowsBase" />
     </ItemGroup>
 
-    <ItemGroup Condition="'$(TargetFramework)'=='net481' Or '$(TargetFramework)'=='net8.0-windows7.0' Or '$(TargetFramework)'=='net10.0-windows7.0'">
+    <ItemGroup Condition="'$(TargetFramework)'=='net481' Or '$(TargetFramework)'=='net10.0-windows7.0'">
         <!-- System.Text.Json is added to mitigate vulnerability. -->
         <!-- Remove as soon as one of the packages above no longer depends on the vulnerable version -->
         <PackageReference Include="System.Text.Json" Version="10.0.8" />
