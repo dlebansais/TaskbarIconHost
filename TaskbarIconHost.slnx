@@ -1,0 +1,34 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="PreBuild/PreBuild.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="SinglePluginHost/SinglePluginHost.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="TaskbarIconHost/TaskbarIconHost.csproj">
+    <BuildDependency Project="Test/Test-Plugin/Test-Plugin.csproj" />
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="TaskbarIconShared/TaskbarIconShared.csproj">
+    <BuildDependency Project="PreBuild/PreBuild.csproj" />
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="Test/Test-Plugin/Test-Plugin.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="Test/Test-SinglePluginHost/Test-SinglePluginHost.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="Test/Test-TaskbarIconHost/Test-TaskbarIconHost.csproj">
+    <BuildDependency Project="TaskbarIconHost/TaskbarIconHost.csproj" />
+    <BuildDependency Project="TaskbarIconShared/TaskbarIconShared.csproj" />
+    <BuildDependency Project="Test/Test-Plugin/Test-Plugin.csproj" />
+    <Platform Project="x64" />
+  </Project>
+</Solution>
