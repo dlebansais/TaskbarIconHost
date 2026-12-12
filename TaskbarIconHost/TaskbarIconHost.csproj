@@ -55,24 +55,24 @@
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Nullable.Extended.Analyzer" Version="1.15.6581">
+        <PackageReference Include="Nullable.Extended.Analyzer" Version="1.19.0">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="dlebansais.IDisposableAnalyzers.Attributes" Version="4.0.8.13" />
-        <PackageReference Include="dlebansais.IDisposableAnalyzers" Version="4.0.8.17">
+        <PackageReference Include="dlebansais.IDisposableAnalyzers" Version="5.0.0">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="dlebansais.CSharpLatest" Version="3.0.1">
+        <PackageReference Include="dlebansais.CSharpLatest" Version="3.1.0">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="PolySharp" Version="1.16.0">
+        <PackageReference Include="PolySharp" Version="1.17.1">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.400">
+        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101">
             <PrivateAssets>all</PrivateAssets>
         </PackageReference>
         <PackageReference Include="dlebansais.Method.Contracts.Analyzers-Debug" Version="3.0.7" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -90,7 +90,7 @@
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.11" />
+        <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
         <PackageReference Include="dlebansais.Method.Contracts-Debug" Version="3.0.0" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
         <PackageReference Include="dlebansais.Method.Contracts" Version="3.0.0" Condition="'$(Configuration)|$(Platform)'!='Debug|x64'" />
         <PackageReference Include="dlebansais.ResourceTools-Debug" Version="4.0.0" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
@@ -103,12 +103,6 @@
         <PackageReference Include="dlebansais.TaskbarTools" Version="5.0.0" Condition="'$(Configuration)|$(Platform)'!='Debug|x64'" />
         <PackageReference Include="dlebansais.XamlConverterLibrary-Debug" Version="4.0.0" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
         <PackageReference Include="dlebansais.XamlConverterLibrary" Version="4.0.0" Condition="'$(Configuration)|$(Platform)'!='Debug|x64'" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <!-- System.Text.Json is added to mitigate vulnerability. -->
-        <!-- Remove as soon as one of the packages above no longer depends on the vulnerable version -->
-        <PackageReference Include="System.Text.Json" Version="10.0.11" />
     </ItemGroup>
 
     <ItemGroup>

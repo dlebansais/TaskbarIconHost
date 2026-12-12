@@ -18,8 +18,10 @@ using RegistryTools;
 /// <param name="requireElevated">True if the plugin require being run as administrator.</param>
 /// <param name="hasClickHandler">True if the plugin handles right-click on the taskbar icon.</param>
 /// <param name="instanceEvent">The plugin unique instance.</param>
-internal class PluginClient(object pluginHandle, string name, Guid pluginGuid, bool requireElevated, bool hasClickHandler, [IDisposableAnalyzers.AcquireOwnership] EventWaitHandle? instanceEvent) : IPluginClient
+internal class PluginClient(object pluginHandle, string name, Guid pluginGuid, bool requireElevated, bool hasClickHandler, [IDisposableAnalyzers.AcquireOwnership] EventWaitHandle? instanceEvent) : IDisposable, IPluginClient
 {
+    private bool disposedValue;
+
     /// <summary>
     /// Gets the plugin handle.
     /// </summary>
@@ -111,4 +113,28 @@ internal class PluginClient(object pluginHandle, string name, Guid pluginGuid, b
 
     /// <inheritdoc cref="IPluginClient.IsClosed" />
     public bool IsClosed => PluginManager.PluginProperty<bool>(PluginHandle, nameof(IPluginClient.IsClosed));
+
+    /// <summary>
+    /// Disposes of the instance.
+    /// </summary>
+    /// <param name="disposing"><see langword="true"/> to dispose of the instance.</param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!disposedValue)
+        {
+            if (disposing)
+            {
+                InstanceEvent?.Dispose();
+            }
+
+            disposedValue = true;
+        }
+    }
+
+    /// <inheritdoc cref="IDisposable.Dispose" />
+    public void Dispose()
+    {
+        Dispose(disposing: true);
+        GC.SuppressFinalize(this);
+    }
 }

@@ -100,7 +100,7 @@ public partial class App : IDisposable
     private MenuItem LoadContextMenuFromActive()
     {
         MenuItem Result;
-        Bitmap? NullBitmap = null;
+        const Bitmap? NullBitmap = null;
 
         Contract.RequireNotNull(Assembly.GetEntryAssembly(), out Assembly EntryAssembly);
         string ExeName = EntryAssembly.Location;
@@ -111,28 +111,28 @@ public partial class App : IDisposable
         {
             if (IsElevated)
             {
-                Result = CreateMenuItem(LoadAtStartupCommand, LoadAtStartupHeader, true, ref NullBitmap);
+                Result = CreateMenuItem(LoadAtStartupCommand, LoadAtStartupHeader, true, NullBitmap);
             }
             else
             {
                 _ = ResourceLoader.Load("UAC-16.png", string.Empty, out Bitmap UACBitmap);
 
                 Bitmap? LoadedBitmap = UACBitmap;
-                Result = CreateMenuItem(LoadAtStartupCommand, RemoveFromStartupHeader, false, ref LoadedBitmap);
+                Result = CreateMenuItem(LoadAtStartupCommand, RemoveFromStartupHeader, false, LoadedBitmap);
             }
         }
         else
         {
             if (IsElevated)
             {
-                Result = CreateMenuItem(LoadAtStartupCommand, LoadAtStartupHeader, false, ref NullBitmap);
+                Result = CreateMenuItem(LoadAtStartupCommand, LoadAtStartupHeader, false, NullBitmap);
             }
             else
             {
                 _ = ResourceLoader.Load("UAC-16.png", string.Empty, out Bitmap UACBitmap);
 
                 Bitmap? LoadedBitmap = UACBitmap;
-                Result = CreateMenuItem(LoadAtStartupCommand, LoadAtStartupHeader, false, ref LoadedBitmap);
+                Result = CreateMenuItem(LoadAtStartupCommand, LoadAtStartupHeader, false, LoadedBitmap);
             }
         }
 
@@ -167,7 +167,7 @@ public partial class App : IDisposable
                 bool MenuIsChecked = PluginManager.GetMenuIsChecked(Command);
                 Bitmap? MenuIcon = PluginManager.GetMenuIcon(Command);
 
-                MenuItem PluginMenu = CreateMenuItem(Command, MenuHeader, MenuIsChecked, ref MenuIcon);
+                MenuItem PluginMenu = CreateMenuItem(Command, MenuHeader, MenuIsChecked, MenuIcon);
                 TaskbarIcon.PrepareMenuItem(PluginMenu, MenuIsVisible, MenuIsEnabled);
                 MenuIcon?.Dispose();
 
@@ -222,7 +222,7 @@ public partial class App : IDisposable
             Bitmap? SubmenuIcon = plugin.SelectionBitmap;
 
             AddMenuCommand(SubmenuCommand, OnCommandSelectPreferred);
-            MenuItem PluginMenu = CreateMenuItem(SubmenuCommand, SubmenuHeader, SubmenuIsChecked, ref SubmenuIcon);
+            MenuItem PluginMenu = CreateMenuItem(SubmenuCommand, SubmenuHeader, SubmenuIsChecked, SubmenuIcon);
             TaskbarIcon.PrepareMenuItem(PluginMenu, true, true);
             _ = iconSubmenu.Items.Add(PluginMenu);
 
@@ -236,8 +236,8 @@ public partial class App : IDisposable
         if (items.Count > 0 && items[^1] is not Separator)
             _ = items.Add(new Separator());
 
-        Bitmap? Nullicon = null;
-        MenuItem ExitMenu = CreateMenuItem(ExitCommand, "Exit", false, ref Nullicon);
+        const Bitmap? Nullicon = null;
+        MenuItem ExitMenu = CreateMenuItem(ExitCommand, "Exit", false, Nullicon);
         TaskbarIcon.PrepareMenuItem(ExitMenu, true, true);
         _ = items.Add(ExitMenu);
     }
@@ -284,7 +284,7 @@ public partial class App : IDisposable
         }
     }
 
-    private static MenuItem CreateMenuItem(ICommand command, string header, bool isChecked, ref Bitmap? icon)
+    private static MenuItem CreateMenuItem(ICommand command, string header, bool isChecked, Bitmap? icon)
     {
         MenuItem Result = new()
         {
@@ -294,7 +294,6 @@ public partial class App : IDisposable
             Icon = icon,
         };
 
-        icon = null;
         return Result;
     }
 

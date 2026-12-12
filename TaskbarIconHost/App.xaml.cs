@@ -155,6 +155,8 @@ public partial class App : Application, IDisposable
     // Display a notification to signal that one of the plugins has a bad digital signature.
     private void ShowBadSignatureAlert()
     {
+        SignatureAlertTimer.Dispose();
+
         SignatureAlertTimer = new Timer(SignatureAlertTimerCallback);
         _ = SignatureAlertTimer.Change(SignatureAlertTimeout, Timeout.InfiniteTimeSpan);
     }

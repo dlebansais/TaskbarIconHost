@@ -11,6 +11,8 @@ public partial class App : IDisposable
 {
     private void InitTimer()
     {
+        AppTimer?.Dispose();
+
         // Create a timer to display traces asynchronously.
         AppTimer = new Timer(new TimerCallback(AppTimerCallback));
         _ = AppTimer.Change(CheckInterval, CheckInterval);
